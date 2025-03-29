@@ -1,0 +1,85 @@
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 30px;
+}
+
+#projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 90%;
+    max-width: 1200px;
+}
+
+.project-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.project-card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+    color: #555;
+}
+
+.project-preview {
+    width: 100%;
+    height: 150px; /* Adjust as needed */
+    background-color: #eee;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-style: italic;
+    color: #888;
+    overflow: hidden; /* Hide potential iframe scrollbars initially */
+    position: relative; /* Needed for iframe absolute positioning */
+}
+
+.project-preview iframe {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   border: none;
+   transform: scale(0.5); /* Scale down for preview */
+   transform-origin: 0 0;
+   pointer-events: none; /* Prevent interaction within the preview */
+   visibility: hidden; /* Hide until loaded */
+}
+
+
+.progress-bar-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    height: 10px;
+    overflow: hidden; /* Ensure inner bar stays within bounds */
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #4CAF50; /* Green */
+    width: 0%; /* Initial width */
+    border-radius: 4px;
+    transition: width 0.5s ease-in-out;
+}
+
